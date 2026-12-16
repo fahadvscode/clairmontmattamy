@@ -62,7 +62,7 @@ scroll.
   stacked `Section`s with H2s written as the questions the page answers,
   `FaqList`, `FormSection` anchored at `#register`, `RelatedPages`, `SourcesBlock`.
 - Header links the five support routes plus a register CTA; a `StickyCta` on
-  mobile keeps "Get the price list" one tap away.
+  mobile keeps "Get VIP Access" one tap away and scrolls to the nearest form.
 - Plan anchors (`#bromley`, `#greenside-end`, `#mirabelle`) use `scroll-mt-24` so
   deep links from other pages land below the sticky header.
 

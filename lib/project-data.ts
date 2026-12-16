@@ -173,6 +173,141 @@ export const HOME_TYPE_LABEL = "Rear lane village townhomes";
 export const HOME_TYPE_SHORT = "Attached townhomes";
 export const STOREYS = 3;
 
+// Imagery. Every file was supplied by the site owner on 2026-12-16 from the
+// builder's Clairmont listing assets; the source URL of each file is recorded
+// in research/imagery.md. Renderings are artist's concepts and are captioned
+// "Artist's concept. E.&O.E." wherever they appear.
+export type SiteImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
+export const HERO_IMAGE: SiteImage = {
+  src: "/images/hero.jpg",
+  width: 2000,
+  height: 1000,
+  alt: "Artist's concept of the Clairmont townhome street in Guelph, with three-storey rear lane townhomes facing a tree-lined road",
+  caption: "Artist's concept. E.&O.E.",
+};
+
+export const GALLERY: SiteImage[] = [
+  {
+    src: "/images/entry.jpg",
+    width: 2000,
+    height: 1276,
+    alt: "Artist's concept of the front porches and walkway along a Clairmont townhome block",
+    caption: "Front porches and the pedestrian walkway. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/pond.jpg",
+    width: 2000,
+    height: 1275,
+    alt: "Artist's concept of Clairmont townhomes beside the stormwater management pond",
+    caption: "Townhomes facing the stormwater management pond. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/kitchen.jpg",
+    width: 2000,
+    height: 1143,
+    alt: "Kitchen interior with an island, pendant lights and wood cabinets",
+    caption: "Kitchen interior, shown for illustration. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/downtown-guelph.jpg",
+    width: 2000,
+    height: 1561,
+    alt: "Downtown Guelph street with restored brick buildings and flags",
+    caption: "Downtown Guelph, about an eight-minute drive from the site.",
+  },
+  {
+    src: "/images/transit.jpg",
+    width: 2000,
+    height: 1561,
+    alt: "A parent and child riding a city bus",
+    caption: "Guelph Transit serves the Clair Road West corridor.",
+  },
+  {
+    src: "/images/groceries.jpg",
+    width: 2000,
+    height: 1561,
+    alt: "A parent and child shopping in a grocery store produce aisle",
+    caption: "Grocery stores sit within walking distance of the site.",
+  },
+];
+
+export const ELEVATIONS: SiteImage[] = [
+  {
+    src: "/images/elevations/elevation-1.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one rear lane unit outlined",
+    caption: "Elevation 1. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-2.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one interior unit outlined",
+    caption: "Elevation 2. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-3.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one unit outlined",
+    caption: "Elevation 3. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-4.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one unit outlined",
+    caption: "Elevation 4. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-5.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one unit outlined",
+    caption: "Elevation 5. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-6.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one unit outlined",
+    caption: "Elevation 6. Artist's concept. E.&O.E.",
+  },
+  {
+    src: "/images/elevations/elevation-7.jpg",
+    width: 1800,
+    height: 900,
+    alt: "Artist's concept of a Clairmont townhome block with one unit outlined",
+    caption: "Elevation 7. Artist's concept. E.&O.E.",
+  },
+];
+
+export const SITE_PLAN: SiteImage = {
+  src: "/images/site-plan.jpg",
+  width: 1800,
+  height: 1200,
+  alt: "Clairmont site plan showing blocks 1 to 9 between Clair Road West, Gosling Gardens and Poppy Drive West",
+  caption:
+    "Site plan published with the builder's Clairmont listings. Blocks 1 to 9 sit off Gosling Gardens and Poppy Drive West, with the stormwater management pond to the south. Site plans and unit numbering can change; confirm the current plan with the builder.",
+};
+
+export const AREA_MAP: SiteImage = {
+  src: "/images/area-map.jpg",
+  width: 2000,
+  height: 1200,
+  alt: "Aerial map of south Guelph showing the Clairmont site, Clair Road West, Gosling Gardens, Poppy Drive West, Larry Pearson Park and the South End Community Centre",
+  caption:
+    "Aerial map of south Guelph. The outlined site sits off Clair Road West at Gosling Gardens, with Larry Pearson Park, Bishop Macdonell Catholic High School and the South End Community Centre to the east. Artist's concept. E.&O.E.",
+};
+
 // Distances: straight-line from 76 Clair Road West (OpenStreetMap contributors
 // via Nominatim, 2026-12-15). Drive distance and time: OSRM demo server with
 // normal traffic settings, same date. Times are approximate.

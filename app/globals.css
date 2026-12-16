@@ -114,6 +114,17 @@
   letter-spacing: -0.02em;
 }
 
+/* Hero scrim (design-inspiration.md section 2b): about 66% dark at the left
+   edge where the copy sits, about 16% at the right so the houses stay visible. */
+.hero-scrim {
+  background-image: linear-gradient(
+    90deg,
+    rgba(15, 23, 41, 0.68) 0%,
+    rgba(15, 23, 41, 0.44) 46%,
+    rgba(15, 23, 41, 0.16) 100%
+  );
+}
+
 /* One orchestrated load moment for the hero only. */
 @keyframes rise {
   from {

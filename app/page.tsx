@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import FormSection from "@/components/FormSection";
@@ -15,7 +16,9 @@ import {
   BUILDER,
   CITY,
   DISTANCES,
+  GALLERY,
   GEO,
+  HERO_IMAGE,
   HOME_TYPE_LABEL,
   INTERSECTION,
   LAST_VERIFIED,
@@ -53,32 +56,33 @@ export default function HomePage() {
       />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden bg-paper">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(110% 80% at 84% 0%, rgba(29,43,100,0.11), transparent 62%), radial-gradient(55% 45% at 0% 100%, rgba(169,80,44,0.07), transparent 70%)",
-          }}
+      <section className="relative isolate overflow-hidden bg-brand-deep">
+        <Image
+          src={HERO_IMAGE.src}
+          alt={HERO_IMAGE.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover [object-position:center_32%]"
         />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-3 px-4 pb-10 pt-2.5 sm:gap-6 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_minmax(0,450px)] lg:items-start lg:gap-14 lg:pb-20 lg:pt-16">
+        <div aria-hidden="true" className="hero-scrim absolute inset-0" />
+        <div className="relative mx-auto grid w-full max-w-6xl gap-3 px-4 pb-8 pt-3 sm:gap-6 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_minmax(0,450px)] lg:items-center lg:gap-14 lg:pb-12 lg:pt-14">
           <div className="min-w-0">
-            <p className="rise-1 hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent sm:flex sm:text-[13px]">
+            <p className="rise-1 hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-bright sm:flex sm:text-[13px]">
               <span>Now selling</span>
-              <span aria-hidden="true" className="text-line">
+              <span aria-hidden="true" className="text-white/40">
                 /
               </span>
-              <span className="text-muted">{BUILDER}</span>
+              <span className="text-white/85">{BUILDER}</span>
             </p>
-            <h1 className="rise-1 type-h1 mt-1 text-ink sm:mt-3">
+            <h1 className="rise-1 type-h1 mt-1 text-white sm:mt-3">
               Clairmont Townhomes in Guelph
             </h1>
-            <p className="rise-2 mt-2.5 hidden max-w-md text-[16px] leading-snug text-muted sm:mt-4 sm:block sm:text-[19px]">
+            <p className="rise-2 mt-2.5 hidden max-w-md text-[16px] leading-snug text-white/90 sm:mt-4 sm:block sm:text-[19px]">
               {BUILDER}&rsquo;s first Guelph community, minutes from the University of Guelph.
             </p>
 
-            <p className="rise-2 mt-1.5 text-[13px] font-semibold leading-snug text-ink sm:hidden">
+            <p className="rise-2 mt-1.5 text-[13px] font-semibold leading-snug text-white sm:hidden">
               {BUILDER} &middot; From {formatPrice(PRICE_FROM)} &middot; Apr–May 2027
             </p>
 
@@ -90,17 +94,17 @@ export default function HomePage() {
               ].map((fact) => (
                 <li
                   key={fact}
-                  className="flex h-8 items-center rounded-full bg-surface px-3 text-[13px] font-semibold text-ink ring-1 ring-line"
+                  className="flex h-8 items-center rounded-full bg-white/15 px-3 text-[13px] font-semibold text-white ring-1 ring-white/25"
                 >
                   {fact}
                 </li>
               ))}
             </ul>
-            <p className="rise-2 mt-1.5 hidden text-[12px] text-muted sm:block">
+            <p className="rise-2 mt-1.5 hidden text-[12px] text-white/75 sm:block">
               Source: {BUILDER} Clairmont pages, checked {formatDate(LAST_VERIFIED)}.
             </p>
 
-            <ul className="mt-8 hidden max-w-md space-y-2.5 text-[15px] text-muted lg:block">
+            <ul className="mt-8 hidden max-w-md space-y-2.5 text-[15px] text-white/90 lg:block">
               {[
                 `Three floor plans priced from ${formatPrice(PRICE_FROM)} to ${formatPrice(PRICE_HIGH)}.`,
                 `${QUICK_MOVE_INS.length} quick move-in homes listed with April and May 2027 ready dates.`,
@@ -109,7 +113,7 @@ export default function HomePage() {
                 <li key={line} className="flex gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright"
                   />
                   {line}
                 </li>
@@ -487,6 +491,51 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
+        </div>
+      </Section>
+
+      {/* ---------- Gallery ---------- */}
+      <Section
+        id="gallery"
+        tone="surface"
+        label="Gallery"
+        title="Clairmont renderings and the streets around it"
+        intro={
+          <p>
+            Renderings published with the builder&rsquo;s Clairmont listings, plus photographs of
+            the streets, transit and shops within a few minutes of {ADDRESS}. Every rendering is
+            an artist&rsquo;s concept and the homes as built can differ.
+          </p>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GALLERY.map((image, index) => (
+            <figure
+              key={image.src}
+              className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-paper ${
+                index === 0 ? "sm:col-span-2" : ""
+              }`}
+            >
+              <div
+                className={`relative w-full ${index === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}`}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes={
+                    index === 0
+                      ? "(min-width: 1024px) 66vw, 100vw"
+                      : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  }
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="border-t border-line px-4 py-3 text-[14px] leading-snug text-muted">
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </Section>
 

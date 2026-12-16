@@ -140,11 +140,33 @@ else moves; no scroll effects, no hover-only content.
 
 ## Imagery
 
-No stock photography and no builder renderings. The hero background is a CSS
-radial gradient composition (two soft navy and brick gradients). Every other
-visual is a hairline rule, a definition list, a table or a small inline SVG
-chevron. That keeps the page under 100 KB of non-text payload and means there
-is no image LCP.
+Updated 2026-12-16, when the site owner supplied the builder's Clairmont
+rendering and photograph set. Every file, its source URL and its licence note
+are listed in `research/imagery.md`, and the image metadata lives in
+`lib/project-data.ts` (`HERO_IMAGE`, `GALLERY`, `ELEVATIONS`, `SITE_PLAN`,
+`AREA_MAP`).
+
+- **Hero (section 2b):** one full-strength photograph, `public/images/hero.jpg`,
+  a street rendering of the Clairmont townhome blocks. `next/image` with `fill`,
+  `priority`, `sizes="100vw"` and `object-position: center 32%`. A `.hero-scrim`
+  gradient in `app/globals.css` runs from about 68% dark at the left to 16% at
+  the right, so the white headline sits on the houses and the houses stay
+  visible beside the form. The band is only as tall as the form (`lg:pt-14`,
+  `lg:pb-12`, `lg:items-center`), never `100vh`.
+- **Gallery band (section 2c):** after the location band, six figures
+  (`GALLERY`): the porch walkway, the pond, a kitchen interior, downtown Guelph,
+  transit and groceries. The first figure spans two columns from `sm` up. Every
+  rendering caption ends "Artist's concept. E.&O.E.".
+- **Elevations:** the seven unit-outlined elevations are published on
+  `/floor-plans` in their own section, each captioned with the same artist's
+  concept line.
+- **Maps:** the site plan and the south Guelph aerial map are in the footer,
+  image beside a left-aligned caption. Neither map is used in the hero or the
+  location band.
+- **Not used:** the builder's logo and the three OneTrust consent-widget files
+  stay in `research/assets/`, outside `public/`, per the zero-branding rule.
+- **Cost:** one priority image on the home route, all other images lazy, AVIF
+  and WebP through `next/image`. Text stays the largest object on the page.
 
 ## Anti-slop checklist
 

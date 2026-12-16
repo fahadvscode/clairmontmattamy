@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import {
   ADDRESS,
+  AREA_MAP,
   BUILDER,
   BUILDER_URL,
   CITY,
@@ -9,6 +11,7 @@ import {
   LAST_VERIFIED,
   PROJECT_NAME,
   PROVINCE,
+  SITE_PLAN,
 } from "@/lib/project-data";
 
 const EXPLORE = [
@@ -77,6 +80,30 @@ export default function SiteFooter() {
             ))}
           </ul>
         </nav>
+      </div>
+
+      <div className="border-t border-line-dark">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6">
+          {[SITE_PLAN, AREA_MAP].map((image) => (
+            <figure
+              key={image.src}
+              className="grid gap-4 sm:grid-cols-[minmax(0,340px)_minmax(0,1fr)] sm:items-center sm:gap-6"
+            >
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl border border-line-dark bg-brand-deep">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 640px) 340px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="text-[14px] leading-relaxed text-ink-soft">
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
 
       <div className="border-t border-line-dark">

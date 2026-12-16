@@ -12,7 +12,7 @@ function hostAllowed(originHost: string, requestHost: string): boolean {
   if (host === requestHost.toLowerCase()) return true;
   if (host === "clairmontmattamy.com" || host === "www.clairmontmattamy.com") return true;
   if (host === "localhost" || host === "127.0.0.1" || host === "[::1]") return true;
-  if (/^clairmont-mattamy[a-z0-9-]*\.vercel\.app$/.test(host)) return true;
+  if (/^clairmont-?mattamy[a-z0-9-]*\.vercel\.app$/.test(host)) return true;
   return false;
 }
 

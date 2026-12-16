@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import FormSection from "@/components/FormSection";
@@ -12,6 +13,7 @@ import { bathsLabel, bedsLabel, formatDate, formatNumber, formatPrice } from "@/
 import {
   BUILDER,
   CITY,
+  ELEVATIONS,
   HOME_TYPE_LABEL,
   LAST_VERIFIED,
   PLANS,
@@ -223,6 +225,42 @@ export default function FloorPlansPage() {
                 </a>
               </p>
             </section>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="elevations"
+        label="Elevations"
+        title="Clairmont elevations"
+        intro={
+          <p>
+            Each elevation the builder publishes with a Clairmont plan shows one home outlined in
+            teal inside its block, so you can see where an end unit sits against an interior unit.
+            Exterior colours and materials vary by block, and every rendering is an
+            artist&rsquo;s concept.
+          </p>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ELEVATIONS.map((image) => (
+            <figure
+              key={image.src}
+              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+            >
+              <div className="relative aspect-[2/1] w-full">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="border-t border-line px-4 py-3 text-[14px] leading-snug text-muted">
+                {image.caption}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </Section>

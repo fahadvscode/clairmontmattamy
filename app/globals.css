@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Palette derived from Mattamy's Clairmont page (#0B2C71 navy, #50c2cc teal),
+   shifted toward indigo and deepened, with a brick accent taken from the
+   townhome cladding and a cool paper neutral. All text pairs checked for
+   WCAG AA contrast (see research/design-brief.md). */
+@theme {
+  --color-ink: #0f1729;
+  --color-ink-soft: #a9b4c8;
+  --color-paper: #eef1f5;
+  --color-surface: #ffffff;
+  --color-line: #d3dae6;
+  --color-line-dark: #2a3552;
+  --color-brand: #1d2b64;
+  --color-brand-deep: #131c44;
+  --color-accent: #a9502c;
+  --color-accent-bright: #e08a5f;
+  --color-muted: #47536b;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-tightest: -0.03em;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tightest);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* Support-page H1: same voice as the home hero, sized for longer titles. */
+@utility type-h1-page {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.4vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.5vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* One orchestrated load moment for the hero only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-1 {
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-2 {
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+  .rise-3 {
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+}
+
+/* Native details chevron. */
+details > summary .chev {
+  transition: transform 0.25s ease-out;
+}
+details[open] > summary .chev {
+  transform: rotate(45deg);
 }
